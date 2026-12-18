@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-linen: #DCDAD6;
+      --crimson: #9E1B1E;
+      --crimson-dark: #6E1013;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #2b2927;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--crimson);
+      overflow-x: hidden;
+    }
+
+    /* 9:16 Poster Container */
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 9 / 16;
+      background-color: var(--bg-linen);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.12) 0px,
+          rgba(255, 255, 255, 0.12) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.025) 0px,
+          rgba(0, 0, 0, 0.025) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Floating Music Button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      background: rgba(220, 218, 214, 0.92);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.06);
+      background: #eceae6;
+    }
+
+    .music-btn.playing svg {
+      animation: spin 4s linear infinite;
+    }
+
+    .music-btn.pulse {
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(158, 27, 30, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(158, 27, 30, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(158, 27, 30, 0); }
+    }
+
+    /* Top Captions */
+    .top-captions {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 8.5% 8% 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    /* Hero Title */
+    .title-block {
+      text-align: center;
+      margin-top: 7.5%;
+      margin-bottom: 5.5%;
+      line-height: 0.85;
+      z-index: 2;
+    }
+
+    .title-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3.3rem, 15vw, 4.4rem);
+      font-weight: 400;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: -8px;
+    }
+
+    .title-serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.85rem, 13vw, 3.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--crimson);
+      display: block;
+    }
+
+    .title-love {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.2rem, 9.5vw, 2.85rem);
+      font-weight: 400;
+      color: var(--crimson);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* 3x2 Photo Collage Grid */
+    .collage-wrapper {
+      position: relative;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      width: 100%;
+      aspect-ratio: 3 / 2.25;
+      gap: 2px;
+      background: var(--bg-linen);
+    }
+
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #c8c4be;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.18) contrast(1.04) saturate(0.92);
+    }
+
+    /* Vintage Wax Seals */
+    .wax-seal {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b52427, var(--crimson-dark) 80%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      border: 1.5px solid #590c0e;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+    }
+
+    .wax-seal.left { left: 33.33%; }
+    .wax-seal.right { left: 66.66%; }
+
+    /* Flanking Captions Below Grid */
+    .bottom-captions {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      z-index: 2;
+    }
+
+    .caption-right {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .caption-left {
+      position: absolute;
+      top: 72px;
+      left: 16px;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    /* Overlapping Central Cutout */
+    .cutout-layer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      max-height: 54%;
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .cutout-layer img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+    }
+
+    @media (max-width: 430px) {
+      body {
+        align-items: flex-start;
+        background: var(--bg-linen);
+      }
+      .poster {
+        min-height: 100vh;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music (place song.mp3 in the same folder) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+  <button id="musicBtn" class="music-btn pulse" aria-label="Play or pause music">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+  </button>
+
+  <main class="poster">
+    <!-- Top flanking captions -->
+    <div class="top-captions">
+      <span>MY BEST FRIEND</span>
+      <span>GRATEFUL ALWAYS</span>
+    </div>
+
+    <!-- Title -->
+    <header class="title-block">
+      <span class="title-script">Happy</span>
+      <span class="title-serif">Birthday</span>
+      <span class="title-love">Love</span>
+    </header>
+
+    <!-- 3x2 Vintage Photo Collage -->
+    <section class="collage-wrapper">
+      <div class="collage-grid">
+        <div class="photo-slot"><img src="photo1.jpg" alt="Memory 1" /></div>
+        <div class="photo-slot"><img src="photo2.jpg" alt="Memory 2" /></div>
+        <div class="photo-slot"><img src="photo3.jpg" alt="Memory 3" /></div>
+        <div class="photo-slot"><img src="photo4.jpg" alt="Memory 4" /></div>
+        <div class="photo-slot"><img src="photo5.jpg" alt="Memory 5" /></div>
+        <div class="photo-slot"><img src="photo6.jpg" alt="Memory 6" /></div>
+      </div>
+      <div class="wax-seal left"></div>
+      <div class="wax-seal right"></div>
+    </section>
+
+    <!-- Bottom flanking captions -->
+    <div class="bottom-captions">
+      <div class="caption-right">THROUGH<br />EVERYTHING,<br />TOGETHER.</div>
+      <div class="caption-left">YOU ARE MY<br />CHOSEN FAMILY</div>
+    </div>
+
+    <!-- Central Overlapping Cutout PNG -->
+    <div class="cutout-layer">
+      <img src="cutout.png" alt="Us together" />
+    </div>
+  </main>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+
+    function setPlayingState(playing) {
+      btn.classList.toggle('playing', playing);
+      btn.classList.toggle('pulse', !playing);
+    }
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => setPlayingState(true)).catch(() => {});
+      } else {
+        audio.pause();
+        setPlayingState(false);
+      }
+    });
+
+    // Attempt autoplay on load; mobile browsers typically require first tap
+    window.addEventListener('load', () => {
+      audio.play()
+        .then(() => setPlayingState(true))
+        .catch(() => {
+          setPlayingState(false);
+          const unlock = () => {
+            audio.play().then(() => setPlayingState(true)).catch(() => {});
+            document.removeEventListener('touchstart', unlock);
+            document.removeEventListener('click', unlock);
+          };
+          document.addEventListener('touchstart', unlock, { once: true });
+          document.addEventListener('click', unlock, { once: true });
+        });
+    });
+  </script>
+</body>
+</html>
